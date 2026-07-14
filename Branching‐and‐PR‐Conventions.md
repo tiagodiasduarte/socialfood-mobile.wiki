@@ -26,7 +26,8 @@ Format:
                                                                                                                                                                                                                                          
   ## Pull request titles                                                                                                                                                                                                                 
                                                                                                                                                                                                                                          
-  Follow [Conventional Commits](https://www.conventionalcommits.org/) format:                                                                                                                                                            
+  Follow [Conventional Commits](https://www.conventionalcommits.org/) format:  
+                                                                                                                                                          
   `<type>(<scope>): <short summary>`                                                                                                                                                                                                       
                                                                                                                                                                                                                                          
  **Examples:**                                                                                                                                                                                                                          
