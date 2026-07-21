@@ -49,9 +49,3 @@ Format:
                                                                                                                                                                                                                                          
 ## Screenshots (if UI change)                                                                                                                                                                                                          
                                                                                                                                                                                                                                          
-Branch protection                                                                                                                                                                                                                      
-                                                                                                                                                                                                                                         
-main and development require:                                                                                                                                                                                                          
- - Pull requests before merging (no direct pushes)                                                                                                                                                                                      
- - Passing CI status checks                                                                                                                                                                                                             
- - No force pushes or deletions    
