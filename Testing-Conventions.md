@@ -30,7 +30,7 @@ fun `given an empty email when sign in is called then state is InvalidCredential
 ## Coroutines
 
 - Use `runTest` (from `kotlinx-coroutines-test`) for straightforward suspend-function tests.
-- For ViewModel tests that need `Dispatchers.Main` set (most of them — Compose state collection relies on it), use the project's own `runTestWithMainDispatcher` helper (`pt.socialfood.runner.runTestWithMainDispatcher`) instead of manually calling `Dispatchers.setMain`/`resetMain`:
+- For ViewModel tests that need `Dispatchers.Main`, use the project's own `runTestWithMainDispatcher` helper instead of manually calling `Dispatchers.setMain`/`resetMain`:
 
 ```kotlin
 fun runTestWithMainDispatcher(
