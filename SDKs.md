@@ -12,9 +12,9 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | DataStore Preferences | `SettingsRepository` backing store on Android | `androidx.datastore:datastore-preferences` |
 | Lifecycle Runtime/ViewModel Compose | Lifecycle-aware state collection in Composables | `org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose` / `lifecycle-viewmodel-compose` |
 | Paging | Paginated lists (Guides, Authors) | `androidx.paging:paging-common` / `paging-compose` / `paging-testing` |
-| Room (compiler/paging/runtime) | Local cache/persistence | `androidx.room:room-compiler` / `room-paging` / `room-runtime` |
+| Room | Local cache/persistence | `androidx.room:room-compiler` / `room-paging` / `room-runtime` |
 | SQLite Bundled | Room's bundled SQLite driver | `androidx.sqlite:sqlite-bundled` |
-| Coil (compose/network-ktor3) | Async image loading | `io.coil-kt.coil3:coil-compose` / `coil-network-ktor3` |
+| Coil | Async image loading | `io.coil-kt.coil3:coil-compose` / `coil-network-ktor3` |
 | Compose Multiplatform | Shared UI toolkit (Android + iOS) | `org.jetbrains.compose.*` |
 | Compose Material Icons Extended | Extended Material icon set | `org.jetbrains.compose.material:material-icons-extended` |
 | Firebase BOM | Version alignment for all Firebase artifacts | `com.google.firebase:firebase-bom` |
