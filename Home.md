@@ -4,6 +4,7 @@ Welcome! SocialFood is a Kotlin Multiplatform (KMP) app targeting **Android** an
 
 ## Wiki pages
 
+- [Architecture](Architecture) — Clean Architecture layers, data flow, Result type, DI, navigation
 - [Git Conventions](Git-Conventions) — branch naming, commit/PR title format, PR description template
 
 ## Project overview
