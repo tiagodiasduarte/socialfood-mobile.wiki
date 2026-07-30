@@ -39,15 +39,50 @@ Both currently only have `workflow_dispatch` as their trigger *on `develop`* —
 
 **The design**: keep `main` release-only (per [Git Conventions](Git-Conventions) — it should only receive merges from `develop`, not ad-hoc CI fixes) by splitting the schedule out into two thin workflows that live only on `main`:
 
+`develop`'s `firebase.yml`/`testflight.yml` keep `workflow_dispatch` only; the cron itself is owned entirely by these two trigger files on `main`, which then dispatch the real (evolving) workflow against `develop`.
+
+### `firebase-trigger.yml`
+
 ```yaml
-# firebase-trigger.yml (meant to live on main)
+name: Trigger Firebase Build
+
 on:
   schedule:
-    - cron: '0 8 * * *'   # 09:00 Lisbon (WEST/summer) — cron has no timezone support
+    - cron: '0 8 * * *'  # 08:00 UTC (09:00 Lisbon/WEST summer)
+
+permissions:
+  actions: write
+
 jobs:
   trigger:
+    runs-on: ubuntu-latest
     steps:
-      - run: gh workflow run firebase.yml --ref develop
+      - name: Dispatch firebase.yml on develop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run firebase.yml --ref develop
 ```
 
-`develop`'s `firebase.yml`/`testflight.yml` keep `workflow_dispatch` only; the cron itself is owned entirely by these two trigger files on `main`, which then dispatch the real (evolving) workflow against `develop`.
+### `testflight-trigger.yml`
+
+```yaml
+name: Trigger TestFlight Build
+
+on:
+  schedule:
+    - cron: '0 8 * * *'  # 08:00 UTC (09:00 Lisbon/WEST summer)
+
+permissions:
+  actions: write
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch testflight.yml on develop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run testflight.yml --ref develop
+```
+
+Both are pinned to 08:00 UTC (= 09:00 Lisbon during WEST/summer). GitHub Actions cron has no timezone support, so this will read as 8 AM Lisbon once WET (winter, UTC+0) starts — flip both crons to `0 9 * * *` around the clock change if they should stay pinned to 9 AM year-round.
