@@ -1,6 +1,6 @@
 # Architecture
 
-SocialFood follows Clean Architecture across three layers, all living inside `composeApp/src/commonMain/kotlin/pt/socialfood/`, shared between Android and iOS:
+SocialFood follows Clean Architecture across three layers shared between Android and iOS:
 
 ```
 data/          – API clients (Ktor), repository implementations, local cache (Room), network models
@@ -90,8 +90,3 @@ JetBrains Navigation 3 (`androidx.navigation3`). Routes are `@Serializable` obje
 ## Session & Auth
 
 `SessionManager` stores the JWT via `SettingsRepository`. On a 401 response, `KtorHttpClient` calls `sessionManager.clear()`, which emits an `unauthorizedEvent` that `App.kt` observes to redirect to the login screen — this is how a session expiring mid-use anywhere in the app funnels back to a single redirect point rather than being handled ad-hoc per screen.
-
-## See also
-
-- [Home](Home) — project overview, build commands, CI/CD
-- [Git Conventions](Git-Conventions) — branch/commit/PR conventions
