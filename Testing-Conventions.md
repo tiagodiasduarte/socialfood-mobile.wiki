@@ -26,7 +26,6 @@ fun `given an empty email when sign in is called then state is InvalidCredential
     }
 }
 ```
-(real example, from `SignInViewModelTest.kt`)
 
 ## Coroutines
 
