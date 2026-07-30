@@ -8,7 +8,7 @@
 | `firebase.yml` | `workflow_dispatch` (manual only, see caveat below) | Signed release AAB → Firebase App Distribution (internal testers) |
 | `testflight.yml` | `workflow_dispatch` (manual only, see caveat below) | Signed iOS build → TestFlight via Fastlane |
 | `firebase-trigger.yml` / `testflight-trigger.yml` | `schedule` | Meant to own the daily cron and dispatch the two workflows above against `develop`|
-| `retest.yml` | `issue_comment` | Lets a maintainer comment `/retest` (or `retest`) on a PR to re-run its failed CI jobs |
+| `retest.yml` | `issue_comment` | Lets a maintainer comment `/retest` on a PR to re-run its failed CI jobs |
 
 ## `ci.yml` — the PR gate
 
@@ -26,7 +26,7 @@ Comment `/retest` on a PR to re-run only the failed jobs of the latest `ci.yml` 
 
 ## `firebase.yml` and `testflight.yml` - release pipelines:
 
-Both check out `develop` explicitly and build **signed release** artifacts:
+Both check out `develop` explicitly and build **signed release** artifacts
 
 - `firebase.yml` → `./gradlew :composeApp:bundleRelease` (real `isMinifyEnabled`/R8, real `google-services.json`, real signing config) → uploads to Firebase App Distribution's `internal-testers` group. This is also where Crashlytics' `uploadCrashlyticsMappingFileRelease` task runs automatically, since it hooks into `bundleRelease`.
 - `testflight.yml` → `pod install` + `fastlane beta` (match-based code signing, App Store Connect API key) → TestFlight.
