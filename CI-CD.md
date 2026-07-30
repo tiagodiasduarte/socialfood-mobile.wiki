@@ -20,11 +20,11 @@ Runs on every PR targeting `develop` or `main`. Jobs (all gated by a final `fini
 - **`ios-test`** — `./gradlew :composeApp:iosSimulatorArm64Test` (no CocoaPods/Xcode involved — this task doesn't need `GoogleService-Info.plist`, only Android's `google-services.json`, since Gradle eagerly evaluates the whole build script's `android {}` block regardless of which platform's task is invoked)
 - **`static-analysis`** — `ktlintCheck`, `detekt`, `:composeApp:lintDebug`, uploads all three HTML reports as artifacts
 
-## `retest.yml` — `/retest` comment trigger
+## `retest.yml` — comment trigger
 
-Comment `retest` or `/retest` on a PR to re-run only the failed jobs of the latest `ci.yml` run for that PR's head commit — no need to push an empty commit or use the GitHub UI's rerun button.
+Comment `/retest` on a PR to re-run only the failed jobs of the latest `ci.yml` run for that PR's head commit — no need to push an empty commit or use the GitHub UI's rerun button.
 
-## Release pipelines: `firebase.yml` and `testflight.yml`
+## `firebase.yml` and `testflight.yml` - release pipelines:
 
 Both check out `develop` explicitly and build **signed release** artifacts:
 
@@ -33,56 +33,6 @@ Both check out `develop` explicitly and build **signed release** artifacts:
 
 Both currently only have `workflow_dispatch` as their trigger *on `develop`* — the `schedule:` block was intentionally removed from develop's copies. See below for why, and why that alone isn't enough.
 
-## Why there's a trigger-workflow split (and why it's currently incomplete)
+## `firebase-trigger.yml` and `testflight-trigger.yml` - daily schedule triggers
 
-**The constraint**: GitHub Actions only ever fires a `schedule:` event using the workflow file version from the repo's **default branch** (`main`) — never from whatever ref a `checkout` step inside the job uses. Since `firebase.yml`/`testflight.yml` build from `develop` but `main` is the default branch, a `schedule:` block on develop's copy of these files is silently ignored; only main's copy is ever consulted for scheduling purposes.
-
-**The design**: keep `main` release-only (per [Git Conventions](Git-Conventions) — it should only receive merges from `develop`, not ad-hoc CI fixes) by splitting the schedule out into two thin workflows that live only on `main`:
-
-`develop`'s `firebase.yml`/`testflight.yml` keep `workflow_dispatch` only; the cron itself is owned entirely by these two trigger files on `main`, which then dispatch the real (evolving) workflow against `develop`.
-
-### `firebase-trigger.yml`
-
-```yaml
-name: Trigger Firebase Build
-
-on:
-  schedule:
-    - cron: '0 8 * * *'  # 08:00 UTC (09:00 Lisbon/WEST summer)
-
-permissions:
-  actions: write
-
-jobs:
-  trigger:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Dispatch firebase.yml on develop
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run firebase.yml --ref develop
-```
-
-### `testflight-trigger.yml`
-
-```yaml
-name: Trigger TestFlight Build
-
-on:
-  schedule:
-    - cron: '0 8 * * *'  # 08:00 UTC (09:00 Lisbon/WEST summer)
-
-permissions:
-  actions: write
-
-jobs:
-  trigger:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Dispatch testflight.yml on develop
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run testflight.yml --ref develop
-```
-
-Both are pinned to 08:00 UTC (= 09:00 Lisbon during WEST/summer). GitHub Actions cron has no timezone support, so this will read as 8 AM Lisbon once WET (winter, UTC+0) starts — flip both crons to `0 9 * * *` around the clock change if they should stay pinned to 9 AM year-round.
+Thin trigger workflows that live on main solely to own the daily schedule: cron — GitHub Actions only fires scheduled events from the default branch's copy of a workflow file, so these just dispatch the real firebase.yml/testflight.yml against develop (gh workflow run <workflow> --ref develop) instead of containing any build logic. Both are pinned to 08:00 UTC (= 09:00 Lisbon during WEST/summer).
