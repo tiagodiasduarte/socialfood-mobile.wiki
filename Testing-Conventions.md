@@ -82,14 +82,4 @@ Hand-rolled `Fake<Dependency>` classes, not a mocking library. Two flavors, depe
 
 Some Api/Dao fakes also track call counts (`findAuthorsCallCount`, `lastFindAuthorsPage`) as public `var ... private set` properties, for tests that need to assert *how* a dependency was called, not just what it returns.
 
-All fakes live in `composeApp/src/commonTest/kotlin/pt/socialfood/fakes/` (currently 50+ of them), shared across every test file in the module — check there before writing a new one, it likely already exists.
-
-## File layout
-
-Test files live under `commonTest`, mirroring the production package path exactly — e.g. `presentation/sign_in/SignInViewModel.kt` → `presentation/sign_in/SignInViewModelTest.kt`.
-
-## See also
-
-- [Home](Home) — project overview
-- [Architecture](Architecture) — layers being tested (use cases, repositories, ViewModels)
-- [Git Conventions](Git-Conventions) — branch/commit/PR conventions
+All fakes live in `composeApp/src/commonTest/kotlin/pt/socialfood/fakes/`, shared across every test file in the module — check there before writing a new one, it likely already exists.
