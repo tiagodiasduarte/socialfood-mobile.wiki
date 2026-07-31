@@ -7,8 +7,8 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Library | Purpose | id |
 |---|---|---|
 | Activity Compose | Compose integration for Android `Activity` | `androidx.activity:activity-compose` |
-| Coil | Async image loading | `io.coil-kt.coil3:coil-compose` <br> `io.coil-kt.coil3:coil-network-ktor3` |
-| Compose | Shared UI toolkit (Android + iOS), its compiler plugin, extended icon set, and the Gradle plugin that ties it all together | `org.jetbrains.compose.*` |
+| Coil | Async image loading | `io.coil-kt.coil3:*` |
+| Compose | Shared UI toolkit (Android + iOS) | `org.jetbrains.compose.*` |
 | Core SplashScreen | Android 12+ native splash screen API | `androidx.core:core-splashscreen` |
 | Credentials <br> Credentials Play Services Auth | Android Credential Manager (Google Sign-In) | `androidx.credentials:credentials` <br> `androidx.credentials:credentials-play-services-auth` |
 | DataStore Preferences | `SettingsRepository` backing store on Android | `androidx.datastore:datastore-preferences` |
@@ -16,7 +16,7 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Firebase Crashlytics | Native crash reporting (both platforms) | `com.google.firebase:firebase-crashlytics` <br> `com.google.firebase.crashlytics` |
 | Google Identity (googleid) | Google Sign-In identity token handling | `com.google.android.libraries.identity.googleid:googleid` |
 | Google Services | Reads `google-services.json` into `BuildConfig` | `com.google.gms.google-services` |
-| Koin (core/compose-viewmodel) | Dependency injection | `io.insert-koin:koin-core` <br> `io.insert-koin:koin-compose-viewmodel-navigation` |
+| Koin | Dependency injection | `io.insert-koin:*` |
 | Kotlin Multiplatform | KMP compilation (Android + iOS targets) | `org.jetbrains.kotlin.multiplatform` |
 | Kotlin Serialization | JSON parsing + `@Serializable` navigation routes; the plugin generates the (de)serialization code, the library does the actual JSON encoding/decoding | `org.jetbrains.kotlin.plugin.serialization` <br> `org.jetbrains.kotlinx:kotlinx-serialization-json` |
 | Kotlin Test / kotlinx-coroutines-test | Unit testing | `org.jetbrains.kotlin:kotlin-test` <br> `org.jetbrains.kotlinx:kotlinx-coroutines-test` |
@@ -26,8 +26,8 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Ktor Client | HTTP client (OkHttp engine on Android, Darwin on iOS) | `io.ktor:ktor-client-*` |
 | Lifecycle Runtime/ViewModel Compose | Lifecycle-aware state collection in Composables | `org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose` <br> `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose` |
 | Navigation 3 UI / ViewModel-Navigation3 | Navigation graph + ViewModel scoping | `org.jetbrains.androidx.navigation3:navigation3-ui` <br> `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3` |
-| Paging | Paginated lists (Guides, Authors) | `androidx.paging:paging-common` <br> `androidx.paging:paging-compose` <br> `androidx.paging:paging-testing` |
-| Room | Local cache/persistence | `androidx.room:room-compiler` <br> `androidx.room:room-paging` <br> `androidx.room:room-runtime` |
+| Paging | Paginated lists (Guides, Authors) | `androidx.paging:*` |
+| Room | Local cache/persistence | `androidx.room:*` |
 | Room (plugin) | Room schema export/validation | `androidx.room` |
 | SQLite Bundled | Room's bundled SQLite driver | `androidx.sqlite:sqlite-bundled` |
 | Turbine | Flow testing | `app.cash.turbine:turbine` |
