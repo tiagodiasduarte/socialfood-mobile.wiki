@@ -18,7 +18,7 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Google Services | Reads `google-services.json` into `BuildConfig` | `com.google.gms.google-services` |
 | Koin | Dependency injection | `io.insert-koin:*` |
 | Kotlin Multiplatform | KMP compilation (Android + iOS targets) | `org.jetbrains.kotlin.multiplatform` |
-| Kotlin Serialization | JSON parsing + `@Serializable` navigation routes; the plugin generates the (de)serialization code, the library does the actual JSON encoding/decoding | `org.jetbrains.kotlin.plugin.serialization` <br> `org.jetbrains.kotlinx:kotlinx-serialization-json` |
+| Kotlin Serialization | JSON parsing + `@Serializable` navigation routes | `org.jetbrains.kotlin.plugin.serialization` <br> `org.jetbrains.kotlinx:kotlinx-serialization-json` |
 | Kotlin Test / kotlinx-coroutines-test | Unit testing | `org.jetbrains.kotlin:kotlin-test` <br> `org.jetbrains.kotlinx:kotlinx-coroutines-test` |
 | Kover | Code coverage reporting + `koverVerify` gate | `org.jetbrains.kotlinx.kover` |
 | KSP | Kotlin Symbol Processing (used by Room) | `com.google.devtools.ksp` |
