@@ -24,7 +24,6 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | KSP | Kotlin Symbol Processing (used by Room) | `com.google.devtools.ksp` |
 | ktlint | Kotlin formatting/style check | `org.jlleitschuh.gradle.ktlint` |
 | Ktor Client | HTTP client (OkHttp engine on Android, Darwin on iOS) | `io.ktor:ktor-client-*` |
-| Lifecycle Runtime/ViewModel Compose | Lifecycle-aware state collection in Composables | `org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose` <br> `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose` |
 | Navigation 3 UI / ViewModel-Navigation3 | Navigation graph + ViewModel scoping | `org.jetbrains.androidx.navigation3:navigation3-ui` <br> `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3` |
 | Paging | Paginated lists (Guides, Authors) | `androidx.paging:*` |
 | Room | Local cache/persistence | `androidx.room:*` |
