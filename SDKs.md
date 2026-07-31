@@ -13,8 +13,6 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Credentials <br> Credentials Play Services Auth | Android Credential Manager (Google Sign-In) | `androidx.credentials:credentials` <br> `androidx.credentials:credentials-play-services-auth` |
 | DataStore Preferences | `SettingsRepository` backing store on Android | `androidx.datastore:datastore-preferences` |
 | Detekt | Kotlin static analysis (code smells) | `io.gitlab.arturbosch.detekt` |
-| Firebase Analytics | Declared, **not currently instrumented/used** | `com.google.firebase:firebase-analytics` |
-| Firebase BOM | Version alignment for all Firebase artifacts | `com.google.firebase:firebase-bom` |
 | Firebase Crashlytics | Native crash reporting (both platforms) | `com.google.firebase:firebase-crashlytics` <br> `com.google.firebase.crashlytics` |
 | Google Identity (googleid) | Google Sign-In identity token handling | `com.google.android.libraries.identity.googleid:googleid` |
 | Google Services | Reads `google-services.json` into `BuildConfig` | `com.google.gms.google-services` |
