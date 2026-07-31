@@ -1,5 +1,3 @@
-# Architecture
-
 SocialFood follows Clean Architecture across three layers shared between Android and iOS:
 
 ```
