@@ -8,7 +8,8 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 |---|---|---|
 | Activity Compose | Compose integration for Android `Activity` | `androidx.activity:activity-compose` |
 | Core SplashScreen | Android 12+ native splash screen API | `androidx.core:core-splashscreen` |
-| Credentials / Credentials Play Services Auth | Android Credential Manager (Google Sign-In) | `androidx.credentials:credentials` / `androidx.credentials:credentials-play-services-auth` |
+| Credentials | Android Credential Manager (Google Sign-In) | `androidx.credentials:credentials` |
+| Credentials Play Services Auth | Android Credential Manager (Google Sign-In) | `androidx.credentials:credentials-play-services-auth` |
 | DataStore Preferences | `SettingsRepository` backing store on Android | `androidx.datastore:datastore-preferences` |
 | Lifecycle Runtime/ViewModel Compose | Lifecycle-aware state collection in Composables | `org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose` / `lifecycle-viewmodel-compose` |
 | Paging | Paginated lists (Guides, Authors) | `androidx.paging:paging-common` / `paging-compose` / `paging-testing` |
