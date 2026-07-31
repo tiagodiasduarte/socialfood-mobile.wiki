@@ -10,7 +10,7 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Coil | Async image loading | `io.coil-kt.coil3:*` |
 | Compose | Shared UI toolkit (Android + iOS) | `org.jetbrains.compose.*` |
 | Core SplashScreen | Android 12+ native splash screen API | `androidx.core:core-splashscreen` |
-| Credentials <br> Credentials Play Services Auth | Android Credential Manager (Google Sign-In) | `androidx.credentials:credentials` <br> `androidx.credentials:credentials-play-services-auth` |
+| Credentials <br> Play Services Auth | Android Credential Manager (Google Sign-In) | `androidx.credentials:credentials` <br> `androidx.credentials:credentials-play-services-auth` |
 | DataStore Preferences | `SettingsRepository` backing store on Android | `androidx.datastore:datastore-preferences` |
 | Detekt | Kotlin static analysis (code smells) | `io.gitlab.arturbosch.detekt` |
 | Firebase Crashlytics | Native crash reporting (both platforms) | `com.google.firebase:firebase-crashlytics` <br> `com.google.firebase.crashlytics` |
