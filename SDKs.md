@@ -6,7 +6,6 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 
 | Library | Purpose | id |
 |---|---|---|
-| Activity Compose | Compose integration for Android `Activity` | `androidx.activity:activity-compose` |
 | Coil | Async image loading | `io.coil-kt.coil3:*` |
 | Compose | Shared UI toolkit (Android + iOS) | `org.jetbrains.compose.*` |
 | Core SplashScreen | Android 12+ native splash screen API | `androidx.core:core-splashscreen` |
@@ -17,7 +16,6 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Google Identity (googleid) | Google Sign-In identity token handling | `com.google.android.libraries.identity.googleid:googleid` |
 | Google Services | Reads `google-services.json` into `BuildConfig` | `com.google.gms.google-services` |
 | Koin | Dependency injection | `io.insert-koin:*` |
-| Kotlin Multiplatform | KMP compilation (Android + iOS targets) | `org.jetbrains.kotlin.multiplatform` |
 | Kotlin Serialization | JSON parsing + `@Serializable` navigation routes | `org.jetbrains.kotlin.plugin.serialization` <br> `org.jetbrains.kotlinx:kotlinx-serialization-json` |
 | Kotlin Test / kotlinx-coroutines-test | Unit testing | `org.jetbrains.kotlin:kotlin-test` <br> `org.jetbrains.kotlinx:kotlinx-coroutines-test` |
 | Kover | Code coverage reporting + `koverVerify` gate | `org.jetbrains.kotlinx.kover` |
