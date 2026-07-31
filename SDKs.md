@@ -15,7 +15,7 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Detekt | Kotlin static analysis (code smells) | `io.gitlab.arturbosch.detekt` |
 | Firebase Analytics | Declared, **not currently instrumented/used** | `com.google.firebase:firebase-analytics` |
 | Firebase BOM | Version alignment for all Firebase artifacts | `com.google.firebase:firebase-bom` |
-| Firebase Crashlytics | Native crash reporting (both platforms); the plugin also uploads the ProGuard/R8 mapping file so crashes come back symbolicated | `com.google.firebase:firebase-crashlytics` <br> `com.google.firebase.crashlytics` |
+| Firebase Crashlytics | Native crash reporting (both platforms) | `com.google.firebase:firebase-crashlytics` <br> `com.google.firebase.crashlytics` |
 | Google Identity (googleid) | Google Sign-In identity token handling | `com.google.android.libraries.identity.googleid:googleid` |
 | Google Services | Reads `google-services.json` into `BuildConfig` | `com.google.gms.google-services` |
 | Koin (core/compose-viewmodel) | Dependency injection | `io.insert-koin:koin-core` <br> `io.insert-koin:koin-compose-viewmodel-navigation` |
@@ -25,12 +25,12 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | kotlinx.serialization JSON | JSON parsing + `@Serializable` navigation routes | `org.jetbrains.kotlinx:kotlinx-serialization-json` |
 | Kover | Code coverage reporting + `koverVerify` gate | `org.jetbrains.kotlinx.kover` |
 | KSP | Kotlin Symbol Processing (used by Room) | `com.google.devtools.ksp` |
-| ktlint (jlleitschuh) | Kotlin formatting/style check | `org.jlleitschuh.gradle.ktlint` |
+| ktlint | Kotlin formatting/style check | `org.jlleitschuh.gradle.ktlint` |
 | Ktor Client | HTTP client (OkHttp engine on Android, Darwin on iOS) | `io.ktor:ktor-client-*` |
 | Lifecycle Runtime/ViewModel Compose | Lifecycle-aware state collection in Composables | `org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose` <br> `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose` |
 | Navigation 3 UI / ViewModel-Navigation3 | Navigation graph + ViewModel scoping | `org.jetbrains.androidx.navigation3:navigation3-ui` <br> `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3` |
 | Paging | Paginated lists (Guides, Authors) | `androidx.paging:paging-common` <br> `androidx.paging:paging-compose` <br> `androidx.paging:paging-testing` |
-| Room (library) | Local cache/persistence | `androidx.room:room-compiler` <br> `androidx.room:room-paging` <br> `androidx.room:room-runtime` |
+| Room | Local cache/persistence | `androidx.room:room-compiler` <br> `androidx.room:room-paging` <br> `androidx.room:room-runtime` |
 | Room (plugin) | Room schema export/validation | `androidx.room` |
 | SQLite Bundled | Room's bundled SQLite driver | `androidx.sqlite:sqlite-bundled` |
 | Turbine | Flow testing | `app.cash.turbine:turbine` |
