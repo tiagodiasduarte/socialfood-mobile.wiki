@@ -27,7 +27,6 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Navigation 3 UI / ViewModel-Navigation3 | Navigation graph + ViewModel scoping | `org.jetbrains.androidx.navigation3:navigation3-ui` <br> `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3` |
 | Paging | Paginated lists (Guides, Authors) | `androidx.paging:*` |
 | Room | Local cache/persistence | `androidx.room:*` |
-| Room (plugin) | Room schema export/validation | `androidx.room` |
 | SQLite Bundled | Room's bundled SQLite driver | `androidx.sqlite:sqlite-bundled` |
 | Turbine | Flow testing | `app.cash.turbine:turbine` |
 
