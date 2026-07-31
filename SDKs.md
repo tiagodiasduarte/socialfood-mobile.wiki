@@ -15,8 +15,7 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Detekt | Kotlin static analysis (code smells) | `io.gitlab.arturbosch.detekt` |
 | Firebase Analytics | Declared, **not currently instrumented/used** | `com.google.firebase:firebase-analytics` |
 | Firebase BOM | Version alignment for all Firebase artifacts | `com.google.firebase:firebase-bom` |
-| Firebase Crashlytics (library) | Native crash reporting (both platforms) | `com.google.firebase:firebase-crashlytics` |
-| Firebase Crashlytics (plugin) | Uploads ProGuard/R8 mapping file for symbolicated crashes | `com.google.firebase.crashlytics` |
+| Firebase Crashlytics | Native crash reporting (both platforms); the plugin also uploads the ProGuard/R8 mapping file so crashes come back symbolicated | `com.google.firebase:firebase-crashlytics` <br> `com.google.firebase.crashlytics` |
 | Google Identity (googleid) | Google Sign-In identity token handling | `com.google.android.libraries.identity.googleid:googleid` |
 | Google Services | Reads `google-services.json` into `BuildConfig` | `com.google.gms.google-services` |
 | Koin (core/compose-viewmodel) | Dependency injection | `io.insert-koin:koin-core` <br> `io.insert-koin:koin-compose-viewmodel-navigation` |
