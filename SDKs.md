@@ -1,5 +1,3 @@
-# SDKs
-
 All third-party libraries and plugins used in the project, grouped by how they're declared. Versions live in `gradle/libs.versions.toml` (Gradle) or `iosApp/Podfile` (CocoaPods) — not repeated here since they change independently of this page.
 
 ## Gradle (libraries + plugins)
