@@ -1,5 +1,3 @@
-# Testing Conventions
-
 ## Given-When-Then
 
 Every test function follows this structure:
