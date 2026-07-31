@@ -7,13 +7,8 @@ All third-party libraries and plugins used in the project, grouped by how they'r
 | Library | Purpose | id |
 |---|---|---|
 | Activity Compose | Compose integration for Android `Activity` | `androidx.activity:activity-compose` |
-| Android Application | Android app module support | `com.android.application` |
-| Android Library | Declared, **not currently applied anywhere** | `com.android.library` |
 | Coil | Async image loading | `io.coil-kt.coil3:coil-compose` <br> `io.coil-kt.coil3:coil-network-ktor3` |
-| Compose Compiler | Kotlin compiler plugin for Compose | `org.jetbrains.kotlin.plugin.compose` |
-| Compose Material Icons Extended | Extended Material icon set | `org.jetbrains.compose.material:material-icons-extended` |
-| Compose Multiplatform (library) | Shared UI toolkit (Android + iOS) | `org.jetbrains.compose.*` |
-| Compose Multiplatform (plugin) | JetBrains Compose Multiplatform Gradle plugin | `org.jetbrains.compose` |
+| Compose | Shared UI toolkit (Android + iOS), its compiler plugin, extended icon set, and the Gradle plugin that ties it all together | `org.jetbrains.compose.*` |
 | Core SplashScreen | Android 12+ native splash screen API | `androidx.core:core-splashscreen` |
 | Credentials <br> Credentials Play Services Auth | Android Credential Manager (Google Sign-In) | `androidx.credentials:credentials` <br> `androidx.credentials:credentials-play-services-auth` |
 | DataStore Preferences | `SettingsRepository` backing store on Android | `androidx.datastore:datastore-preferences` |
