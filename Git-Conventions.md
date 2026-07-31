@@ -1,5 +1,3 @@
-# Branching & Pull Request Conventions
-
 ## Branch naming                                                                                                                                                                                                                       
                                                                                                                                                                                                                                          
 Format:
