@@ -101,3 +101,13 @@ Hand-rolled `Fake<Dependency>` classes, not a mocking library. Two flavors, depe
 Some Api/Dao fakes also track call counts (`findAuthorsCallCount`, `lastFindAuthorsPage`) as public `var ... private set` properties, for tests that need to assert *how* a dependency was called, not just what it returns.
 
 All fakes live in `composeApp/src/commonTest/kotlin/pt/socialfood/fakes/`, shared across every test file in the module — check there before writing a new one, it likely already exists.
+
+## Lint before you commit
+
+Tests alone aren't enough to pass CI — run ktlint and detekt alongside them before committing:
+
+```bash
+./gradlew ktlintCheck detekt :composeApp:testDebugUnitTest
+```
+
+This mirrors CI's Static Analysis job (`ktlintCheck detekt :composeApp:lintDebug`, see the [CI/CD wiki page](https://github.com/tiagodiasduarte/socialfood-mobile/wiki/CI-CD)). Pre-existing violations not worth fixing yet are tracked in `composeApp/ktlint-baseline.xml` and `composeApp/config/detekt/baseline.xml` — an edit that shifts line numbers in a baselined file needs the corresponding baseline entry updated, or the ktlint baseline regenerated via `./gradlew ktlintGenerateBaseline` if the drift is large. Note `@Composable` functions are exempt from ktlint's function-naming rule (PascalCase is intentional), via `ktlint_function_naming_ignore_when_annotated_with = Composable` in `.editorconfig`.
