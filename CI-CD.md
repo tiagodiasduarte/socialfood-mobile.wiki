@@ -7,7 +7,6 @@
 | `ci.yml` | `pull_request` → `develop`/`main` | Build + test + lint gate for every PR |
 | `firebase.yml` | `workflow_dispatch` (manual only, see caveat below) | Signed release AAB → Firebase App Distribution (internal testers) |
 | `testflight.yml` | `workflow_dispatch` (manual only, see caveat below) | Signed iOS build → TestFlight via Fastlane |
-| `firebase-trigger.yml` / `testflight-trigger.yml` | `schedule` | Meant to own the daily cron and dispatch the two workflows above against `develop`|
 | `retest.yml` | `issue_comment` | Lets a maintainer comment `/retest` on a PR to re-run its failed CI jobs |
 
 ## `ci.yml` — the PR gate
@@ -32,7 +31,3 @@ Both check out `develop` explicitly and build **signed release** artifacts
 - `testflight.yml` → `pod install` + `fastlane beta` (match-based code signing, App Store Connect API key) → TestFlight.
 
 Both currently only have `workflow_dispatch` as their trigger *on `develop`* — the `schedule:` block was intentionally removed from develop's copies. See below for why, and why that alone isn't enough.
-
-## `firebase-trigger.yml` and `testflight-trigger.yml` - daily schedule triggers
-
-Thin trigger workflows that live on main solely to own the daily schedule: cron — GitHub Actions only fires scheduled events from the default branch's copy of a workflow file, so these just dispatch the real firebase.yml/testflight.yml against develop (gh workflow run <workflow> --ref develop) instead of containing any build logic. Both are pinned to 08:00 UTC (= 09:00 Lisbon during WEST/summer).
