@@ -51,7 +51,7 @@ UI state flows are asserted with [Turbine](https://github.com/cashapp/turbine)'s
 
 ## Randoms
 
-The test values are generated with `Random.nextX()` helpers instead of hardcoded literals, so tests don't accidentally depend on a specific value and intent stays clear. All generators live in `composeApp/src/commonTest/kotlin/pt/socialfood/random/` — check there before hardcoding a value or writing a new one.
+The test values are generated with `Random.nextX()` helpers instead of hardcoded literals, so tests don't accidentally depend on a specific value and intent stays clear.
 
 ```kotlin
 // random/RandomAuthor.kt
