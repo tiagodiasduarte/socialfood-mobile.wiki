@@ -91,8 +91,6 @@ All wiring lives in `di/Koin.kt`, split into five modules:
 
 **Bridge/delegate pattern:** whenever Kotlin needs to call a native-only SDK on iOS, it defines `interface XDelegate` + `object XBridge { var delegate: XDelegate? }`; Swift implements the delegate and wires it in `iOSApp.swift`'s `init()`.
 
-Photo uploads use a separate `S3HttpClient` (unsigned requests), distinct from the main `KtorHttpClient` which attaches auth headers and handles 401s.
-
 ## Navigation
 
 JetBrains Navigation 3 (`androidx.navigation3`). Routes are `@Serializable` objects/data classes implementing the `Route` sealed interface (`presentation/navigation/Route.kt`) — pure declarative destination markers, no logic. `NavigationRoot` hosts a `NavDisplay` with bottom-tab navigation; the bottom bar hides when the back stack depth > 1. The auth flow (Splash → SignIn/SignUp → ValidateCode → Home) is handled outside `NavigationRoot`, directly in `App.kt`.
