@@ -54,7 +54,13 @@ suspend fun <T> safeApiCall(call: suspend () -> T): Result<T> = try {
 }
 ```
 
-`Throwable.toDataError()` maps exceptions into `DataError` — `Known` (backend error with an `ErrorCode`), `Unknown` (unparsed HTTP error), or `Network` (connectivity/IO failure). ViewModels only ever see `DataError`, never raw exceptions or HTTP codes.
+`Throwable.toDataError()` maps exceptions into `DataError`:
+
+- `Known` — backend error with an `ErrorCode`
+- `Unknown` — unparsed HTTP error
+- `Network` — connectivity/IO failure
+
+ViewModels only ever see `DataError`, never raw exceptions or HTTP codes.
 
 **Surfacing errors in the UI:** UI state stores an `ErrorCode`, not a message — the string is resolved in Compose via `stringResource(errorCode.stringResource())`. This keeps error copy out of the ViewModel, so tests run on plain JVM without Robolectric.
 
