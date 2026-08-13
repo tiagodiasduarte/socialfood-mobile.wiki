@@ -88,10 +88,12 @@ All wiring lives in `di/Koin.kt`, split into five modules:
 ## Platform-specific code (`expect`/`actual`)
 
 `androidMain`/`iosMain` implement:
-- `GoogleSignInLauncher` — platform sign-in UI. On iOS this uses a **bridge/delegate pattern**: Kotlin defines `interface XDelegate` + `object XBridge { var delegate: XDelegate? }`; Swift implements the delegate and wires it in `iOSApp.swift`'s `init()`. The same pattern is used anywhere Kotlin needs to call a native-only SDK (see `CrashReportingBridge` in the Crashlytics work, now removed, or `ImagePickerLauncher`).
+- `GoogleSignInLauncher` — platform sign-in UI
 - `ImagePickerLauncher` / `ImageBitmapDecoder` — photo picking
 - `AppVersion` — version string/build date, backed by `BuildConfig` on Android and `NSBundle.mainBundle.infoDictionary` on iOS
 - `platformModule` (Koin) — see above
+
+**Bridge/delegate pattern:** whenever Kotlin needs to call a native-only SDK on iOS, it defines `interface XDelegate` + `object XBridge { var delegate: XDelegate? }`; Swift implements the delegate and wires it in `iOSApp.swift`'s `init()`. Used by `GoogleSignInLauncher` and `ImagePickerLauncher`.
 
 Photo uploads use a separate `S3HttpClient` (unsigned requests), distinct from the main `KtorHttpClient` which attaches auth headers and handles 401s.
 
