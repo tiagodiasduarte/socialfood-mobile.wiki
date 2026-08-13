@@ -2,7 +2,7 @@ SocialFood follows Clean Architecture across three layers shared between Android
 
 ```
 data/          – API clients (Ktor), repository implementations, local cache (Room), network models
-domain/        – Repository interfaces, use cases, domain models, ErrorEntity
+domain/        – Repository interfaces, use cases, domain models, DataError/ErrorCode
 presentation/  – Screens, ViewModels, UI state classes, navigation
 mapper/        – Network model → domain model converters
 core/          – Result type, cross-cutting utilities (AppVersion, etc.)
@@ -27,25 +27,36 @@ Screen → ViewModel → UseCase → RepositoryImpl → Api (Ktor) / Dao (Room) 
 ```kotlin
 sealed class Result<out T> {
     data class Success<T>(val data: T) : Result<T>()
-    data class Error(val error: ErrorEntity) : Result<Nothing>()
+    data class Failure(val error: DataError) : Result<Nothing>()
 }
 ```
 
-Every use case and repository method returns `Result<T>`, never throws. Repositories catch exceptions and convert them at the boundary:
+Every use case and repository method returns `Result<T>`, never throws. Repositories wrap the call in `safeApiCall` (`domain/error/SafeApiCall.kt`) instead of a manual `try`/`catch`:
 
 ```kotlin
 // GuidesRepositoryImpl.kt
 override suspend fun delete(id: String): Result<Boolean> {
-    return try {
+    return safeApiCall {
         guideApi.delete(id)
-        Result.Success(true)
-    } catch (exception: Exception) {
-        Result.Error(exception.toErrorEntity())
+        true
     }
 }
 ```
 
-`Exception.toErrorEntity()` (in `data/network/extensions/`) maps Ktor/network exceptions into a domain-level `ErrorEntity` (`domain/error/`), so ViewModels never need to know about HTTP status codes or Ktor exception types — just `ErrorEntity` variants.
+```kotlin
+// domain/error/SafeApiCall.kt
+suspend fun <T> safeApiCall(call: suspend () -> T): Result<T> = try {
+    Result.Success(call())
+} catch (e: ResponseException) {
+    Result.Failure(e.toDataError())
+} catch (e: IOException) {
+    Result.Failure(e.toDataError())
+}
+```
+
+`Throwable.toDataError()` (`data/network/extensions/ThrowableExceptions.kt`) maps Ktor/network exceptions into `DataError` (`domain/error/DataError.kt`), a sealed class with three variants: `Known` (structured backend error carrying an `ErrorCode`), `Unknown` (unparsed HTTP error), and `Network` (connectivity/IO failure). ViewModels never need to know about HTTP status codes or Ktor exception types — just `DataError`.
+
+**Surfacing errors in the UI:** resolve error copy in Compose, not the ViewModel. UI state stores an `ErrorCode` (via `DataError.toErrorCode()`) and the string is resolved at render time with `stringResource(errorCode.stringResource())` (`presentation/error/DataErrorMessages.kt`). This keeps ViewModel tests on plain JVM without needing Robolectric, since no Android resource APIs are touched outside `@Composable` scope.
 
 ## Use case pattern
 
