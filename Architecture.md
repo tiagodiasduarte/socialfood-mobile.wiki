@@ -35,11 +35,8 @@ Every use case and repository method returns `Result<T>`, never throws. Reposito
 
 ```kotlin
 // GuidesRepositoryImpl.kt
-override suspend fun delete(id: String): Result<Boolean> {
-    return safeApiCall {
-        guideApi.delete(id)
-        true
-    }
+override suspend fun delete(id: String): Result<Unit> {
+    return safeApiCall { guideApi.delete(id) }
 }
 ```
 
@@ -62,7 +59,7 @@ suspend fun <T> safeApiCall(call: suspend () -> T): Result<T> = try {
 
 ViewModels only ever see `DataError`, never raw exceptions or HTTP codes.
 
-**Surfacing errors in the UI:** UI state stores an `ErrorCode`, not a message — the string is resolved in Compose via `stringResource(errorCode.stringResource())`. This keeps error copy out of the ViewModel, so tests run on plain JVM without Robolectric.
+**Surfacing errors in the UI:** UI state stores an `ErrorCode`, not a message — the string is resolved in Compose via `stringResource(errorCode.stringResource())`.
 
 ## Use case pattern
 
@@ -82,7 +79,7 @@ Same convention applies to repositories (`GuidesRepository` interface, `GuidesRe
 
 All wiring lives in `di/Koin.kt`, split into five modules:
 
-- `platformModule` — `expect val`, actual implementation per platform (`androidMain`/`iosMain`), binds `SettingsRepository` (Jetpack DataStore on Android, `NSUserDefaults` on iOS)
+- `platformModule` — `expect val`, actual implementation per platform (`androidMain`/`iosMain`)
 - `networkModule` — Ktor `HttpClient`, API classes
 - `repositoryModule` — repository implementations
 - `useCaseModule` — use case implementations
