@@ -51,7 +51,7 @@ UI state flows are asserted with [Turbine](https://github.com/cashapp/turbine)'s
 
 ## Randoms
 
-Incidental test values (strings, emails, URLs, enums, domain models) are generated with `Random.nextX()` helpers instead of hardcoded literals, so tests don't accidentally depend on a specific value and intent stays clear. All generators live in `composeApp/src/commonTest/kotlin/pt/socialfood/random/` — check there before hardcoding a value or writing a new one.
+The test values are generated with `Random.nextX()` helpers instead of hardcoded literals, so tests don't accidentally depend on a specific value and intent stays clear. All generators live in `composeApp/src/commonTest/kotlin/pt/socialfood/random/` — check there before hardcoding a value or writing a new one.
 
 ```kotlin
 // random/RandomAuthor.kt
@@ -66,7 +66,7 @@ fun Random.nextAuthor(
 Domain-model generators build on these, e.g. `Random.nextRestaurant()`, `Random.nextGuide()` — usage:
 
 ```kotlin
-val restaurant = Random.nextRestaurant(rating = 4.5) // override only what the test cares about
+val author = Random.nextAuthor(username = "user one") // override only what the test cares about
 ```
 
 ## Fakes
