@@ -2,28 +2,29 @@
 
 Every test function follows this structure:
 
-- **Name**: `` `given <context> when <action> then <expected outcome>` ``
+- **Name**: `` `given <context> when <action> then <expected outcome>` `` — no commas inside the backticked name, they break Kotlin/Native (iOS) compilation.
 - **Body**: labelled `// Given`, `// When`, `// Then` comment blocks
 
 ```kotlin
 @Test
-fun `given an empty email when sign in is called then state is InvalidCredentials error`() = runTestWithMainDispatcher {
+fun `given a failing sign in when sign in is called then state is Unknown error`() = runTestWithMainDispatcher {
     // Given
-    val vm = createViewModel(Result.Success("token"))
+    val vm = createViewModel(Result.Failure(DataError.Network(Exception("test error"))))
 
     vm.state.test {
         assertEquals(SignInUiState.Idle, awaitItem())
 
         // When
-        vm.onSignIn("", "password")
+        vm.onSignIn("user@test.com", "password")
 
         // Then
-        val state = awaitItem()
-        assertIs<SignInUiState.Error>(state)
-        assertEquals(ErrorEntity.InvalidCredentials, state.error)
+        assertEquals(SignInUiState.Loading, awaitItem())
+        assertEquals(SignInUiState.Error(ErrorCode.NETWORK), awaitItem())
     }
 }
 ```
+
+Use cases and repositories return `core.Result<T>` — `Success(data)` or `Failure(DataError)`. `DataError` is `Known` (structured backend error carrying an `ErrorCode`), `Unknown` (unparsed HTTP error), or `Network` (connectivity/IO failure). UI state stores the `ErrorCode`, not a resolved string, so tests stay on plain JVM without needing Robolectric.
 
 ## Coroutines
 
@@ -48,11 +49,31 @@ fun runTestWithMainDispatcher(
 
 UI state flows are asserted with [Turbine](https://github.com/cashapp/turbine)'s `.test { }` block and `awaitItem()`, not manual `.value` snapshots — see the example above. This correctly captures every emitted state in order, including ones a naive `.value` read after a suspend call could miss.
 
+## Random test data
+
+Incidental test values (strings, emails, URLs, enums, domain models) are generated with `Random.nextX()` helpers instead of hardcoded literals, so tests don't accidentally depend on a specific value and intent stays clear (only what's asserted needs to be set explicitly). All generators live in `composeApp/src/commonTest/kotlin/pt/socialfood/random/` — check there before hardcoding a value or writing a new one.
+
+```kotlin
+// random/RandomPrimitives.kt
+fun Random.nextString(length: Int = 8): String = ...
+fun Random.nextEmail(): String = "${nextString(6)}@${nextString(5)}.com"
+fun Random.nextUrl(): String = "https://${nextString(6)}.com/${nextString(6)}"
+inline fun <reified T : Enum<T>> Random.nextEnum(): T = ...
+fun <T> Random.nextList(size: Int = nextInt(1, 4), generator: Random.(index: Int) -> T): List<T> = ...
+fun <T> Random.nextNullable(chance: Double = 0.5, generator: Random.() -> T): T? = ...
+```
+
+Domain-model generators build on these, e.g. `Random.nextRestaurant()`, `Random.nextGuide()`, `Random.nextGuideSuggestions()` — usage:
+
+```kotlin
+val restaurant = Random.nextRestaurant(rating = 4.5) // override only what the test cares about
+```
+
 ## Fakes over mocks
 
 Hand-rolled `Fake<Dependency>` classes, not a mocking library. Two flavors, depending on which layer is being faked:
 
-- **Api-layer fakes** (below the `Result`/exception boundary — real APIs throw) use a `shouldThrow: Boolean = false` constructor param:
+- **Api-layer fakes** (below the `Result`/exception boundary — real APIs throw) use a `shouldThrow: Boolean = false` constructor param and throw `kotlinx.io.IOException`, which `safeApiCall`/`toDataError()` maps to `DataError.Network`:
   ```kotlin
   class FakeAuthorsApi(
       private val shouldThrow: Boolean = false,
@@ -60,7 +81,7 @@ Hand-rolled `Fake<Dependency>` classes, not a mocking library. Two flavors, depe
       private val total: Int = 25,
   ) : AuthorsApi {
       override suspend fun findAuthors(page: Int, limit: Int, query: String?): PagedResponse<AuthorResponse> {
-          if (shouldThrow) throw RuntimeException("test error")
+          if (shouldThrow) throw IOException("test error")
           ...
       }
   }
