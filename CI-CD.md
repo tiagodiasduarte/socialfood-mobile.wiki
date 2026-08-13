@@ -19,10 +19,6 @@ Runs on every PR targeting `develop` or `main`. Jobs (all gated by a final `fini
 - **`ios-test`** — `./gradlew :composeApp:iosSimulatorArm64Test` (no CocoaPods/Xcode involved — this task doesn't need `GoogleService-Info.plist`, only Android's `google-services.json`, since Gradle eagerly evaluates the whole build script's `android {}` block regardless of which platform's task is invoked)
 - **`static-analysis`** — `ktlintCheck`, `detekt`, `:composeApp:lintDebug`, uploads all three HTML reports as artifacts
 
-## `retest.yml` — comment trigger
-
-Comment `/retest` on a PR to re-run only the failed jobs of the latest `ci.yml` run for that PR's head commit — no need to push an empty commit or use the GitHub UI's rerun button.
-
 ## `firebase.yml` and `testflight.yml` - release pipelines:
 
 Both check out `develop` explicitly and build **signed release** artifacts
@@ -31,3 +27,7 @@ Both check out `develop` explicitly and build **signed release** artifacts
 - `testflight.yml` → `pod install` + `fastlane beta` (match-based code signing, App Store Connect API key) → TestFlight.
 
 Both currently only have `workflow_dispatch` as their trigger *on `develop`* — the `schedule:` block was intentionally removed from develop's copies. See below for why, and why that alone isn't enough.
+
+## `retest.yml` — comment trigger
+
+Comment `/retest` on a PR to re-run only the failed jobs of the latest `ci.yml` run for that PR's head commit — no need to push an empty commit or use the GitHub UI's rerun button.
