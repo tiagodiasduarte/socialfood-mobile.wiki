@@ -54,9 +54,9 @@ suspend fun <T> safeApiCall(call: suspend () -> T): Result<T> = try {
 }
 ```
 
-`Throwable.toDataError()` (`data/network/extensions/ThrowableExceptions.kt`) maps Ktor/network exceptions into `DataError` (`domain/error/DataError.kt`), a sealed class with three variants: `Known` (structured backend error carrying an `ErrorCode`), `Unknown` (unparsed HTTP error), and `Network` (connectivity/IO failure). ViewModels never need to know about HTTP status codes or Ktor exception types — just `DataError`.
+`Throwable.toDataError()` maps exceptions into `DataError` — `Known` (backend error with an `ErrorCode`), `Unknown` (unparsed HTTP error), or `Network` (connectivity/IO failure). ViewModels only ever see `DataError`, never raw exceptions or HTTP codes.
 
-**Surfacing errors in the UI:** resolve error copy in Compose, not the ViewModel. UI state stores an `ErrorCode` (via `DataError.toErrorCode()`) and the string is resolved at render time with `stringResource(errorCode.stringResource())` (`presentation/error/DataErrorMessages.kt`). This keeps ViewModel tests on plain JVM without needing Robolectric, since no Android resource APIs are touched outside `@Composable` scope.
+**Surfacing errors in the UI:** UI state stores an `ErrorCode`, not a message — the string is resolved in Compose via `stringResource(errorCode.stringResource())`. This keeps error copy out of the ViewModel, so tests run on plain JVM without Robolectric.
 
 ## Use case pattern
 
