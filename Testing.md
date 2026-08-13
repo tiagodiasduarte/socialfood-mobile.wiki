@@ -54,13 +54,13 @@ UI state flows are asserted with [Turbine](https://github.com/cashapp/turbine)'s
 Incidental test values (strings, emails, URLs, enums, domain models) are generated with `Random.nextX()` helpers instead of hardcoded literals, so tests don't accidentally depend on a specific value and intent stays clear. All generators live in `composeApp/src/commonTest/kotlin/pt/socialfood/random/` — check there before hardcoding a value or writing a new one.
 
 ```kotlin
-// random/RandomPrimitives.kt
-fun Random.nextString(length: Int = 8): String = ...
-fun Random.nextEmail(): String = "${nextString(6)}@${nextString(5)}.com"
-fun Random.nextUrl(): String = "https://${nextString(6)}.com/${nextString(6)}"
-inline fun <reified T : Enum<T>> Random.nextEnum(): T = ...
-fun <T> Random.nextList(size: Int = nextInt(1, 4), generator: Random.(index: Int) -> T): List<T> = ...
-fun <T> Random.nextNullable(chance: Double = 0.5, generator: Random.() -> T): T? = ...
+// random/RandomAuthor.kt
+fun Random.nextAuthor(
+    id: String = nextString(),
+    name: String = nextString(),
+    username: String = nextString(),
+    imageUrl: String? = nextNullable { nextUrl() },
+) = Author(id = id, name = name, username = username, imageUrl = imageUrl)
 ```
 
 Domain-model generators build on these, e.g. `Random.nextRestaurant()`, `Random.nextGuide()` — usage:
