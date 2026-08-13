@@ -45,13 +45,13 @@ fun runTestWithMainDispatcher(
 }
 ```
 
-## Flow/state assertions: Turbine
+## Turbine
 
 UI state flows are asserted with [Turbine](https://github.com/cashapp/turbine)'s `.test { }` block and `awaitItem()`, not manual `.value` snapshots — see the example above. This correctly captures every emitted state in order, including ones a naive `.value` read after a suspend call could miss.
 
-## Random test data
+## Randoms
 
-Incidental test values (strings, emails, URLs, enums, domain models) are generated with `Random.nextX()` helpers instead of hardcoded literals, so tests don't accidentally depend on a specific value and intent stays clear (only what's asserted needs to be set explicitly). All generators live in `composeApp/src/commonTest/kotlin/pt/socialfood/random/` — check there before hardcoding a value or writing a new one.
+Incidental test values (strings, emails, URLs, enums, domain models) are generated with `Random.nextX()` helpers instead of hardcoded literals, so tests don't accidentally depend on a specific value and intent stays clear. All generators live in `composeApp/src/commonTest/kotlin/pt/socialfood/random/` — check there before hardcoding a value or writing a new one.
 
 ```kotlin
 // random/RandomPrimitives.kt
@@ -63,13 +63,13 @@ fun <T> Random.nextList(size: Int = nextInt(1, 4), generator: Random.(index: Int
 fun <T> Random.nextNullable(chance: Double = 0.5, generator: Random.() -> T): T? = ...
 ```
 
-Domain-model generators build on these, e.g. `Random.nextRestaurant()`, `Random.nextGuide()`, `Random.nextGuideSuggestions()` — usage:
+Domain-model generators build on these, e.g. `Random.nextRestaurant()`, `Random.nextGuide()` — usage:
 
 ```kotlin
 val restaurant = Random.nextRestaurant(rating = 4.5) // override only what the test cares about
 ```
 
-## Fakes over mocks
+## Fakes
 
 Hand-rolled `Fake<Dependency>` classes, not a mocking library. Two flavors, depending on which layer is being faked:
 
@@ -102,7 +102,7 @@ Some Api/Dao fakes also track call counts (`findAuthorsCallCount`, `lastFindAuth
 
 All fakes live in `composeApp/src/commonTest/kotlin/pt/socialfood/fakes/`, shared across every test file in the module — check there before writing a new one, it likely already exists.
 
-## Lint before you commit
+## Lint
 
 Tests alone aren't enough to pass CI — run ktlint and detekt alongside them before committing:
 
@@ -110,4 +110,8 @@ Tests alone aren't enough to pass CI — run ktlint and detekt alongside them be
 ./gradlew ktlintCheck detekt :composeApp:testDebugUnitTest
 ```
 
-This mirrors CI's Static Analysis job (`ktlintCheck detekt :composeApp:lintDebug`, see the [CI/CD wiki page](https://github.com/tiagodiasduarte/socialfood-mobile/wiki/CI-CD)). Pre-existing violations not worth fixing yet are tracked in `composeApp/ktlint-baseline.xml` and `composeApp/config/detekt/baseline.xml` — an edit that shifts line numbers in a baselined file needs the corresponding baseline entry updated, or the ktlint baseline regenerated via `./gradlew ktlintGenerateBaseline` if the drift is large. Note `@Composable` functions are exempt from ktlint's function-naming rule (PascalCase is intentional), via `ktlint_function_naming_ignore_when_annotated_with = Composable` in `.editorconfig`.
+This mirrors CI's Static Analysis job. Known violations are tracked in:
+* `composeApp/ktlint-baseline.xml`
+* `composeApp/config/detekt/baseline.xml`
+
+If your edit shifts lines in a baselined file, update its entry (or regenerate with `./gradlew ktlintGenerateBaseline` if the drift is large).
