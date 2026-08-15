@@ -7,5 +7,5 @@ Welcome! SocialFood is a Kotlin Multiplatform (KMP) app targeting **Android** an
 - [Architecture](Architecture) — Clean Architecture layers, data flow, Result type, DI, navigation
 - [CI/CD](CI-CD) — workflows, composite actions, release pipelines, known issues
 - [SDKs](SDKs) — table of all Gradle libraries/plugins and CocoaPods used
-- [Testing Conventions](Testing) — Given-When-Then, fakes, Turbine, coroutine test helpers
+- [Testing](Testing) — Given-When-Then, fakes, Turbine, coroutine test helpers
 - [Git Conventions](Git-Conventions) — branch naming, commit/PR title format, PR description template
