@@ -97,6 +97,9 @@ JetBrains Navigation 3 (`androidx.navigation3`). Routes are `@Serializable` obje
 
 ## Session & Auth
 
-`SessionManager` holds an access token + refresh token pair, persisted via `SettingsRepository` (encrypted DataStore entry on Android, Keychain on iOS). `KtorHttpClient` installs Ktor's `Auth`/`bearer` plugin instead of manually injecting the header: `loadTokens` reads the current pair from `SessionManager` on every request, and on a 401 `refreshTokens` calls `POST auth/refresh`, saves the new pair, and transparently retries the original request — a session expiring mid-use no longer force-logs-out the user.
+Authentication uses a short-lived access token backed by a longer-lived refresh token, so users stay signed in without re-authenticating.
 
-Only a failed refresh itself (the `auth/refresh` call coming back 401/403, meaning the refresh token is invalid or revoked) calls `sessionManager.clear()`, which emits an `unauthorizedEvent` that `App.kt` observes to redirect to the login screen — this remains the single funnel point for "the user is definitely logged out," rather than being handled ad-hoc per screen. A network failure while refreshing just fails that attempt without touching the session, so the next request can retry.
+- Access token + refresh token pair, persisted via `SettingsRepository` (encrypted DataStore entry on Android, Keychain on iOS).
+- `KtorHttpClient` installs Ktor's `Auth`/`bearer` plugin instead of manually injecting the header.
+- On a 401, `refreshTokens` calls `POST auth/refresh`, saves the new pair, and transparently retries the original request — a session expiring mid-use no longer force-logs-out the user.
+- Only a genuinely failed refresh (`auth/refresh` itself returning 401/403) clears the session and redirects to login, through a single funnel point rather than being handled ad-hoc per screen; a network failure during refresh just fails that attempt without touching the session.
