@@ -102,4 +102,4 @@ Authentication uses a short-lived access token backed by a longer-lived refresh 
 - Access token + refresh token pair, persisted via `SettingsRepository` (encrypted DataStore entry on Android, Keychain on iOS).
 - `KtorHttpClient` installs Ktor's `Auth`/`bearer` plugin instead of manually injecting the header.
 - On a 401, `refreshTokens` calls `POST auth/refresh`, saves the new pair, and transparently retries the original request — a session expiring mid-use no longer force-logs-out the user.
-- Only a genuinely failed refresh (`auth/refresh` itself returning 401/403) clears the session and redirects to login, through a single funnel point rather than being handled ad-hoc per screen; a network failure during refresh just fails that attempt without touching the session.
+- Only a failed token refresh (401/403) logs the user out and redirects to login. This is handled in one central place. Network errors simply fail the refresh attempt without logging the user out.
